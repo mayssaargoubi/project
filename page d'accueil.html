@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnnoncesPro - Petites Annonces</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Navigation */
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            background-color: white !important;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link {
+            color: var(--secondary-color) !important;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), #5dade2);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 30px auto;
+        }
+
+        .search-box input {
+            height: 50px;
+            border-radius: 25px 0 0 25px;
+            border: none;
+            padding: 0 20px;
+        }
+
+        .search-box button {
+            height: 50px;
+            border-radius: 0 25px 25px 0;
+            background-color: var(--accent-color);
+            border: none;
+            color: white;
+            padding: 0 30px;
+        }
+
+        /* Categories */
+        .categories-section {
+            padding: 60px 0;
+            background-color: var(--light-bg);
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border: none;
+            height: 100%;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .category-card h5 {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        /* Annonces Section */
+        .annonces-section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #7f8c8d;
+        }
+
+        .annonce-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            height: 100%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .annonce-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .annonce-img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .annonce-price {
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .annonce-location {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .annonce-location i {
+            margin-right: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+
+        footer h5 {
+            color: white;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        footer a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        footer .social-links a {
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 30px;
+            padding-top: 20px;
+            text-align: center;
+            color: #bdc3c7;
+        }
+
+        /* Page Liste Annonces */
+        .filter-sidebar {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .filter-sidebar h5 {
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* Page Détail */
+        .detail-gallery {
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .thumbnail-images {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .thumbnail {
+            width: 100px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border 0.3s;
+        }
+
+        .thumbnail:hover {
+            border-color: var(--primary-color);
+        }
+
+        .detail-info {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .seller-info {
+            background: var(--light-bg);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .btn-contact {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn-contact:hover {
+            background-color: #2980b9;
+        }
+
+        /* Page Selector */
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        .badge-category {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showPage('accueil')">
+                <i class="fas fa-bullhorn"></i> AnnoncesPro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('accueil')">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('liste')">Annonces</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('apropos')">À propos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('contact')">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE ACCUEIL -->
+    <div id="accueil" class="page-content active">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <h1>Trouvez ce que vous cherchez</h1>
+                <p class="lead">Des milliers d'annonces dans toutes les catégories</p>
+                <div class="search-box">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Rechercher une annonce...">
+                        <button class="btn" type="button">
+                            <i class="fas fa-search"></i> Rechercher
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Catégories Populaires</h2>
+                    <p>Explorez nos différentes catégories d'annonces</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="category-card" onclick="showPage('liste')">
+                            <div class="category-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <h5>Immobilier</h5>
+                            <p class="text-muted">324 annonces</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="category-card" onclick="showPage('liste')">
+                            <div class="category-icon">
+                                <i class="fas fa-car"></i>
+                            </div>
+                            <h5>Véhicules</h5>
+                            <p class="text-muted">587 annonces</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="category-card" onclick="showPage('liste')">
+                            <div class="category-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <h5>Emploi</h5>
+                            <p class="text-muted">213 annonces</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="category-card" onclick="showPage('liste')">
+                            <div class="category-icon">
+                                <i class="fas fa-laptop"></i>
+                            </div>
+                            <h5>Électronique</h5>
+                            <p class="text-muted">456 annonces</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="category-card" onclick="showPage('liste')">
+                            <div class="category-icon">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <h5>Services</h5>
+                            <p class="text-muted">189 annonces</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="category-card" onclick="showPage('liste')">
+                            <div class="category-icon">
+                                <i class="fas fa-couch"></i>
+                            </div>
+                            <h5>Mobilier</h5>
+                            <p class="text-muted">342 annonces</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Annonces -->
+        <section class="annonces-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Annonces Récentes</h2>
+                    <p>Découvrez les dernières offres publiées</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="card annonce-card" onclick="showPage('detail')">
+                            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400" class="annonce-img" alt="Appartement">
+                            <div class="card-body">
+                                <span class="badge-category">Immobilier</span>
+                                <h5 class="card-title mt-2">Appartement F3 Centre-ville</h5>
+                                <p class="annonce-price">245 000 €</p>
+                                <p class="annonce-location">
+                                    <i class="fas fa-map-marker-alt"></i> Paris, 75015
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="card annonce-card" onclick="showPage('detail')">
+                            <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400" class="annonce-img" alt="Voiture">
+                            <div class="card-body">
+                                <span class="badge-category">Véhicules</span>
+                                <h5 class="card-title mt-2">Peugeot 208 - 2021</h5>
+                                <p class="annonce-price">15 500 €</p>
+                                <p class="annonce-location">
+                                    <i class="fas fa-map-marker-alt"></i> Lyon, 69002
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="card annonce-card" onclick="showPage('detail')">
+                            <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=400" class="annonce-img" alt="Laptop">
+                            <div class="card-body">
+                                <span class="badge-category">Électronique</span>
+                                <h5 class="card-title mt-2">MacBook Pro 2022</h5>
+                                <p class="annonce-price">1 800 €</p>
+                                <p class="annonce-location">
+                                    <i class="fas fa-map-marker-alt"></i> Marseille, 13001
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="card annonce-card" onclick="showPage('detail')">
+                            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400" class="annonce-img" alt="Canapé">
+                            <div class="card-body">
+                                <span class="badge-category">Mobilier</span>
+                                <h5 class="card-title mt-2">Canapé d'angle moderne</h5>
+                                <p class="annonce-price">650 €</p>
+                                <p class="annonce-location">
+                                    <i class="fas fa-map-marker-alt"></i> Toulouse, 31000
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="card annonce-card" onclick="showPage('detail')">
+                            <img src="https://images.unsplash.com/photo-1580910051074-3eb694886505?w=400" class="annonce-img" alt="Vélo">
+                            <div class="card-body">
+                                <span class="badge-category">Sport</span>
+                                <h5 class="card-title mt-2">Vélo électrique VTT</h5>
+                                <p class="annonce-price">980 €</p>
+                                <p class="annonce-location">
+                                    <i class="fas fa-map-marker-alt"></i> Nantes, 44000
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="card annonce-card" onclick="showPage('detail')">
+                            <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=400" class="annonce-img" alt="Bureau">
+                            <div class="card-body">
+                                <span class="badge-category">Mobilier</span>
+                                <h5 class="card-title mt-2">Bureau en bois massif</h5>
+                                <p class="annonce-price">320 €</p>
+                                <p class="annonce-location">
+                                    <i class="fas fa-map-marker-alt"></i> Bordeaux, 33000
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="card annonce-card" onclick="showPage('detail')">
+                            <img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=400" class="annonce-img" alt="Appareil photo">
+                            <div class="card-body">
+                                <span class="badge-category">Électronique</span>
+                                <h5 class="card-title mt-2">Canon EOS R6</h5>
+                                <p class="annonce-price">2 100 €</p>
+                                <p class="annonce-location">
+                                    <i class="fas fa-map-marker-alt"></i> Nice, 06000
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="card annonce-card" onclick="showPage('detail')">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400" class="annonce-img" alt="Maison">
+                            <div class="card-body">
+                                <span class="badge-category">Immobilier</span>
+                                <h5 class="card-title mt-2">Villa avec jardin</h5>
+                                <p class="annonce-price">420 000 €</p>
+                                <p class="annonce-location">
+                                    <i class="fas fa-map-marker-alt"></i> Strasbourg, 67000
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE LISTE ANNONCES -->
+    <div id="liste" class="page-content">
+        <div class="container my-5">
+            <div class="row">
+                <!-- Sidebar Filtres -->
+                <div class="col-lg-3">
+                    <div class="filter-sidebar">
+                        <h5>Filtres</h5>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Catégorie</label>
+                            <select class="form-select">
+                                <option>Toutes les catégories</option>
+                                <option>Immobilier</option>
+                                <option>Véhicules</option>
+                                <option>Électronique</option>
+                                <option>Mobilier</option>
+                                <option>Emploi</option>
+                                <option>Services</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Prix</label>
+                            <input type="number" class="form-control mb-2" placeholder="Min">
+                            <input type="number" class="form-control" placeholder="Max">
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Localisation</label>
+                            <input type="text" class="form-control" placeholder="Ville...">
+                        </div>
+                        <button class="btn btn-contact w-100">Appliquer les filtres</button>
+                    </div>
+                </div>
+
+                <!-- Liste Annonces -->
+                <div class="col-lg-9">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3>Toutes les annonces (152)</h3>
+                        <select class="form-select w-auto">
+                            <option>Plus récentes</option>
+                            <option>Prix croissant</option>
+                            <option>Prix décroissant</option>
+                        </select>
+                    </div>
+                    
+                    <div class="row g-4">
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card annonce-card" onclick="showPage('detail')">
+                                <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400" class="annonce-img" alt="Annonce">
+                                <div class="card-body">
+                                    <span class="badge-category">Immobilier</span>
+                                    <h5 class="card-title mt-2">Appartement F3 Centre-ville</h5>
+                                    <p class="annonce-price">245 000 €</p>
+                                    <p class="annonce-location">
+                                        <i class="fas fa-map-marker-alt"></i> Paris, 75015
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card annonce-card" onclick="showPage('detail')">
+                                <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400" class="annonce-img" alt="Annonce">
+                                <div class="card-body">
+                                    <span class="badge-category">Véhicules</span>
+                                    <h5 class="card-title mt-2">Peugeot 208 - 2021</h5>
+                                    <p class="annonce-price">15 500 €</p>
+                                    <p class="annonce-location">
+                                        <i class="fas fa-map-marker-alt"></i> Lyon, 69002
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card annonce-card" onclick="showPage('detail')">
+                                <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=400" class="annonce-img" alt="Annonce">
+                                <div class="card-body">
+                                    <span class="badge-category">Électronique</span>
+                                    <h5 class="card-title mt-2">MacBook Pro 2022</h5>
+                                    <p class="annonce-price">1 800 €</p>
+                                    <p class="annonce-location">
+                                        <i class="fas fa-map-marker-alt"></i> Marseille, 13001
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card annonce-card" onclick="showPage('detail')">
+                                <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400" class="annonce-img" alt="Annonce">
+                                <div class="card-body">
+                                    <span class="badge-category">Mobilier</span>
+                                    <h5 class="card-title mt-2">Canapé d'angle moderne</h5>
+                                    <p class="annonce-price">650 €</p>
+                                    <p class="annonce-location">
+                                        <i class="fas fa-map-marker-alt"></i> Toulouse, 31000
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card annonce-card" onclick="showPage('detail')">
+                                <img src="https://images.unsplash.com/photo-1580910051074-3eb694886505?w=400" class="annonce-img" alt="Annonce">
+                                <div class="card-body">
+                                    <span class="badge-category">Sport</span>
+                                    <h5 class="card-title mt-2">Vélo électrique VTT</h5>
+                                    <p class="annonce-price">980 €</p>
+                                    <p class="annonce-location">
+                                        <i class="fas fa-map-marker-alt"></i> Nantes, 44000
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card annonce-card" onclick="showPage('detail')">
+                                <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=400" class="annonce-img" alt="Annonce">
+                                <div class="card-body">
+                                    <span class="badge-category">Mobilier</span>
+                                    <h5 class="card-title mt-2">Bureau en bois massif</h5>
+                                    <p class="annonce-price">320 €</p>
+                                    <p class="annonce-location">
+                                        <i class="fas fa-map-marker-alt"></i> Bordeaux, 33000
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card annonce-card" onclick="showPage('detail')">
+                                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400" class="annonce-img" alt="Annonce">
+                                <div class="card-body">
+                                    <span class="badge-category">Immobilier</span>
+                                    <h5 class="card-title mt-2">Villa avec jardin</h5>
+                                    <p class="annonce-price">420 000 €</p>
+                                    <p class="annonce-location">
+                                        <i class="fas fa-map-marker-alt"></i> Strasbourg, 67000
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card annonce-card" onclick="showPage('detail')">
+                                <img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=400" class="annonce-img" alt="Annonce">
+                                <div class="card-body">
+                                    <span class="badge-category">Électronique</span>
+                                    <h5 class="card-title mt-2">Canon EOS R6</h5>
+                                    <p class="annonce-price">2 100 €</p>
+                                    <p class="annonce-location">
+                                        <i class="fas fa-map-marker-alt"></i> Nice, 06000
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card annonce-card" onclick="showPage('detail')">
+                                <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=400" class="annonce-img" alt="Annonce">
+                                <div class="card-body">
+                                    <span class="badge-category">Emploi</span>
+                                    <h5 class="card-title mt-2">Développeur Full Stack</h5>
+                                    <p class="annonce-price">45 000 € / an</p>
+                                    <p class="annonce-location">
+                                        <i class="fas fa-map-marker-alt"></i> Lille, 59000
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card annonce-card" onclick="showPage('detail')">
+                                <img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?w=400" class="annonce-img" alt="Annonce">
+                                <div class="card-body">
+                                    <span class="badge-category">Services</span>
+                                    <h5 class="card-title mt-2">Plombier expérimenté</h5>
+                                    <p class="annonce-price">60 € / heure</p>
+                                    <p class="annonce-location">
+                                        <i class="fas fa-map-marker-alt"></i> Rennes, 35000
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card annonce-card" onclick="showPage('detail')">
+                                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400" class="annonce-img" alt="Annonce">
+                                <div class="card-body">
+                                    <span class="badge-category">Véhicules</span>
+                                    <h5 class="card-title mt-2">Renault Clio - 2020</h5>
+                                    <p class="annonce-price">12 800 €</p>
+                                    <p class="annonce-location">
+                                        <i class="fas fa-map-marker-alt"></i> Montpellier, 34000
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6">
+                            <div class="card annonce-card" onclick="showPage('detail')">
+                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400" class="annonce-img" alt="Annonce">
+                                <div class="card-body">
+                                    <span class="badge-category">Électronique</span>
+                                    <h5 class="card-title mt-2">Casque Audio Premium</h5>
+                                    <p class="annonce-price">280 €</p>
+                                    <p class="annonce-location">
+                                        <i class="fas fa-map-marker-alt"></i> Grenoble, 38000
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <nav aria-label="Page navigation" class="mt-5">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1">Précédent</a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item"><a class="page-link" href="#">4</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Suivant</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE DETAIL ANNONCE -->
+    <div id="detail" class="page-content">
+        <div class="container my-5">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#" onclick="showPage('accueil')">Accueil</a></li>
+                    <li class="breadcrumb-item"><a href="#" onclick="showPage('liste')">Annonces</a></li>
+                    <li class="breadcrumb-item active">Appartement F3 Centre-ville</li>
+                </ol>
+            </nav>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <!-- Gallery -->
+                    <div class="detail-gallery">
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800" class="main-image" id="mainImage" alt="Annonce principale">
+                        <div class="thumbnail-images">
+                            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=200" class="thumbnail" onclick="changeImage(this.src)" alt="Image 1">
+                            <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=200" class="thumbnail" onclick="changeImage(this.src)" alt="Image 2">
+                            <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=200" class="thumbnail" onclick="changeImage(this.src)" alt="Image 3">
+                            <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=200" class="thumbnail" onclick="changeImage(this.src)" alt="Image 4">
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="detail-info mt-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h2>Appartement F3 Centre-ville</h2>
+                                <p class="text-muted">
+                                    <i class="fas fa-map-marker-alt"></i> Paris, 75015 
+                                    <span class="ms-3"><i class="far fa-clock"></i> Publié le 15 déc. 2024</span>
+                                </p>
+                            </div>
+                            <h3 class="annonce-price">245 000 €</h3>
+                        </div>
+
+                        <span class="badge-category mb-3">Immobilier</span>
+
+                        <h4 class="mt-4">Description</h4>
+                        <p>Magnifique appartement F3 de 75m² situé au cœur du 15ème arrondissement de Paris. Cet appartement lumineux et parfaitement entretenu offre un cadre de vie idéal pour une famille ou un couple.</p>
+                        
+                        <p>L'appartement comprend :</p>
+                        <ul>
+                            <li>Un séjour spacieux de 30m² avec accès au balcon</li>
+                            <li>Deux chambres confortables (12m² et 10m²)</li>
+                            <li>Une cuisine équipée et fonctionnelle</li>
+                            <li>Une salle de bains moderne avec baignoire</li>
+                            <li>WC séparé</li>
+                            <li>Un balcon de 6m² avec vue dégagée</li>
+                        </ul>
+
+                        <p>L'immeuble dispose d'un ascenseur, d'un digicode et d'un gardien. Une cave est incluse. Charges de copropriété : 180€/mois.</p>
+
+                        <p>Proximité immédiate des transports (métro ligne 12 à 3 min), commerces, écoles et espaces verts. Quartier calme et recherché.</p>
+
+                        <h4 class="mt-4">Caractéristiques</h4>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Surface :</strong> 75 m²</p>
+                                <p><strong>Pièces :</strong> 3</p>
+                                <p><strong>Chambres :</strong> 2</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Étage :</strong> 4ème</p>
+                                <p><strong>État :</strong> Excellent</p>
+                                <p><strong>Année :</strong> 1980 (rénové 2022)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <!-- Seller Info -->
+                    <div class="seller-info">
+                        <h5 class="mb-3">
+                            <i class="fas fa-user-circle"></i> Informations du vendeur
+                        </h5>
+                        <p><strong>Nom :</strong> Sophie Martin</p>
+                        <p><strong>Membre depuis :</strong> Mars 2022</p>
+                        <p><strong>Localisation :</strong> Paris, 75015</p>
+                        
+                        <hr>
+                        
+                        <h6 class="mb-3">Contact</h6>
+                        <p><i class="fas fa-phone"></i> 06 12 34 56 78</p>
+                        <p><i class="fas fa-envelope"></i> sophie.martin@email.fr</p>
+                        
+                        <button class="btn btn-contact w-100 mt-3">
+                            <i class="fas fa-comment"></i> Envoyer un message
+                        </button>
+                        <button class="btn btn-outline-secondary w-100 mt-2">
+                            <i class="fas fa-phone"></i> Appeler
+                        </button>
+                    </div>
+
+                    <!-- Security Tips -->
+                    <div class="seller-info mt-4" style="background-color: #fff3cd;">
+                        <h6 class="mb-3">
+                            <i class="fas fa-shield-alt"></i> Conseils de sécurité
+                        </h6>
+                        <ul class="small">
+                            <li>Privilégiez les rencontres en personne</li>
+                            <li>Ne payez jamais à l'avance</li>
+                            <li>Vérifiez l'identité du vendeur</li>
+                            <li>Inspectez le bien avant l'achat</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Similar Ads -->
+            <div class="mt-5">
+                <h3 class="mb-4">Annonces similaires</h3>
+                <div class="row g-4">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card annonce-card" onclick="showPage('detail')">
+                            <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400" class="annonce-img" alt="Annonce">
+                            <div class="card-body">
+                                <span class="badge-category">Immobilier</span>
+                                <h5 class="card-title mt-2">Appartement F2 lumineux</h5>
+                                <p class="annonce-price">189 000 €</p>
+                                <p class="annonce-location">
+                                    <i class="fas fa-map-marker-alt"></i> Paris, 75014
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card annonce-card" onclick="showPage('detail')">
+                            <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=400" class="annonce-img" alt="Annonce">
+                            <div class="card-body">
+                                <span class="badge-category">Immobilier</span>
+                                <h5 class="card-title mt-2">Studio refait à neuf</h5>
+                                <p class="annonce-price">165 000 €</p>
+                                <p class="annonce-location">
+                                    <i class="fas fa-map-marker-alt"></i> Paris, 75013
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card annonce-card" onclick="showPage('detail')">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400" class="annonce-img" alt="Annonce">
+                            <div class="card-body">
+                                <span class="badge-category">Immobilier</span>
+                                <h5 class="card-title mt-2">Appartement F4 spacieux</h5>
+                                <p class="annonce-price">298 000 €</p>
+                                <p class="annonce-location">
+                                    <i class="fas fa-map-marker-alt"></i> Paris, 75016
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card annonce-card" onclick="showPage('detail')">
+                            <img src="https://images.unsplash.com/photo-1515263487990-61b07816b324?w=400" class="annonce-img" alt="Annonce">
+                            <div class="card-body">
+                                <span class="badge-category">Immobilier</span>
+                                <h5 class="card-title mt-2">Duplex avec terrasse</h5>
+                                <p class="annonce-price">315 000 €</p>
+                                <p class="annonce-location">
+                                    <i class="fas fa-map-marker-alt"></i> Paris, 75018
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE A PROPOS -->
+    <div id="apropos" class="page-content">
+        <div class="container my-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="text-center mb-4">À propos d'AnnoncesPro</h1>
+                    
+                    <div class="detail-info">
+                        <h3>Notre Mission</h3>
+                        <p>AnnoncesPro est la plateforme de petites annonces de référence en France. Notre mission est de faciliter les échanges entre particuliers et professionnels en offrant un espace simple, sécurisé et efficace pour publier et consulter des annonces.</p>
+
+                        <h3 class="mt-4">Qui sommes-nous ?</h3>
+                        <p>Créée en 2020, AnnoncesPro compte aujourd'hui plus de 500 000 utilisateurs actifs et des milliers d'annonces publiées chaque jour dans toute la France. Notre équipe travaille quotidiennement pour améliorer votre expérience et garantir la qualité des annonces.</p>
+
+                        <h3 class="mt-4">Nos Valeurs</h3>
+                        <ul>
+                            <li><strong>Simplicité :</strong> Une interface intuitive accessible à tous</li>
+                            <li><strong>Sécurité :</strong> Modération des annonces et conseils pour des transactions sûres</li>
+                            <li><strong>Proximité :</strong> Favoriser les échanges locaux</li>
+                            <li><strong>Gratuité :</strong> Publication d'annonces gratuite pour les particuliers</li>
+                        </ul>
+
+                        <h3 class="mt-4">Nos Chiffres</h3>
+                        <div class="row text-center mt-3">
+                            <div class="col-md-3">
+                                <h2 class="text-primary">500K+</h2>
+                                <p>Utilisateurs</p>
+                            </div>
+                            <div class="col-md-3">
+                                <h2 class="text-primary">10K+</h2>
+                                <p>Annonces actives</p>
+                            </div>
+                            <div class="col-md-3">
+                                <h2 class="text-primary">6</h2>
+                                <p>Catégories</p>
+                            </div>
+                            <div class="col-md-3">
+                                <h2 class="text-primary">100%</h2>
+                                <p>Gratuit</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE CONTACT -->
+    <div id="contact" class="page-content">
+        <div class="container my-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="text-center mb-4">Contactez-nous</h1>
+                    
+                    <div class="detail-info">
+                        <p class="text-center mb-4">Une question ? Une suggestion ? N'hésitez pas à nous contacter, notre équipe vous répondra dans les plus brefs délais.</p>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Nom complet</label>
+                            <input type="text" class="form-control" placeholder="Votre nom">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Email</label>
+                            <input type="email" class="form-control" placeholder="votre.email@exemple.com">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Sujet</label>
+                            <select class="form-select">
+                                <option>Choisir un sujet</option>
+                                <option>Question sur une annonce</option>
+                                <option>Problème technique</option>
+                                <option>Suggestion</option>
+                                <option>Autre</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Message</label>
+                            <textarea class="form-control" rows="5" placeholder="Votre message..."></textarea>
+                        </div>
+
+                        <button class="btn btn-contact w-100">
+                            <i class="fas fa-paper-plane"></i> Envoyer le message
+                        </button>
+
+                        <hr class="my-4">
+
+                        <h5 class="mb-3">Autres moyens de contact</h5>
+                        <p><i class="fas fa-envelope text-primary"></i> contact@annoncespro.fr</p>
+                        <p><i class="fas fa-phone text-primary"></i> 01 23 45 67 89</p>
+                        <p><i class="fas fa-map-marker-alt text-primary"></i> 123 Avenue des Champs-Élysées, 75008 Paris</p>
+
+                        <div class="text-center mt-4">
+                            <h5>Suivez-nous</h5>
+                            <a href="#" class="text-primary me-3"><i class="fab fa-facebook fa-2x"></i></a>
+                            <a href="#" class="text-primary me-3"><i class="fab fa-twitter fa-2x"></i></a>
+                            <a href="#" class="text-primary me-3"><i class="fab fa-instagram fa-2x"></i></a>
+                            <a href="#" class="text-primary"><i class="fab fa-linkedin fa-2x"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="fas fa-bullhorn"></i> AnnoncesPro</h5>
+                    <p>La plateforme de petites annonces qui simplifie vos achats et vos ventes entre particuliers.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5>Navigation</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" onclick="showPage('accueil')">Accueil</a></li>
+                        <li><a href="#" onclick="showPage('liste')">Annonces</a></li>
+                        <li><a href="#" onclick="showPage('apropos')">À propos</a></li>
+                        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Catégories</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Immobilier</a></li>
+                        <li><a href="#">Véhicules</a></li>
+                        <li><a href="#">Emploi</a></li>
+                        <li><a href="#">Électronique</a></li>
+                        <li><a href="#">Services</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Informations</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Politique de confidentialité</a></li>
+                        <li><a href="#">CGU</a></li>
+                        <li><a href="#">Aide</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 AnnoncesPro. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navigation entre pages
+        function showPage(pageId) {
+            // Cacher toutes les pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Afficher la page sélectionnée
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Changer l'image principale dans la galerie
+        function changeImage(src) {
+            const mainImage = document.getElementById('mainImage');
+            mainImage.src = src.replace('w=200', 'w=800');
+        }
+    </script>
+</body>
+</html
