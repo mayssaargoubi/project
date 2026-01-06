@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voiture d'occasion - Détails</title>
+
+  <link rel="stylesheet" href="index.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Petites Annonces</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="liste.html">Annonces</a></li>
+        <li class="nav-item"><a class="nav-link" href="apropos.html">À propos</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Détail annonce -->
+<div class="container my-5">
+
+  <h2>Voiture d'occasion - Peugeot 208</h2>
+  <p><strong>Prix :</strong> 45 000 DT</p>
+  <p><strong>Année :</strong> 2020</p>
+  <p><strong>Localisation :</strong> Sfax</p>
+  <p><strong>Date de publication :</strong> 05/01/2026</p>
+
+  <p>Description :  
+    Voiture en excellent état, faible kilométrage, entretien régulier chez concessionnaire.
+  </p>
+
+  <!-- Photos -->
+  <div class="row g-3 mb-3">
+    <div class="col-md-4">
+      <img src="voiture.png" class="img-fluid rounded" data-bs-toggle="modal" data-bs-target="#photoModal">
+    </div>
+    <div class="col-md-4">
+      <img src="voiture2.jpg" class="img-fluid rounded" data-bs-toggle="modal" data-bs-target="#photoModal">
+    </div>
+    <div class="col-md-4">
+      <img src="voiture3.jpg" class="img-fluid rounded" data-bs-toggle="modal" data-bs-target="#photoModal">
+    </div>
+  </div>
+
+  <h4>Informations du vendeur</h4>
+  <p>Nom : M. Karim</p>
+  <p>Téléphone : 22 000 555</p>
+
+  <button class="btn btn-warning">Contacter le vendeur</button>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="photoModal">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body">
+        <img src="voiture.png" class="img-fluid">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="bg-light text-center py-3 mt-5">
+  <p>&copy; 2026 Petites Annonces</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
